@@ -12,7 +12,7 @@ int main() {
         for (int j = 0; j < n; ++j)
             cin >> a[i][j];
 
-    vector<vector<int>> b(3 * m, vector<int>(3 * n, 0));
+    vector<vector<int>> b(3 * m, vector<int>(3 * n));
 
     for (int i = 0; i < m; ++i) {
         for (int j = 0; j < n; ++j) {
@@ -29,6 +29,7 @@ int main() {
                     }
                 }
             }
+
             for (int dx = 0; dx < 3; ++dx) {
                 for (int dy = 0; dy < 3; ++dy) {
                     int r = 3 * i + dx;
@@ -52,7 +53,7 @@ int main() {
             if (j) cout << ' ';
             cout << b[i][j];
         }
-        cout << '\n';
+        cout << "\n";
     }
     return 0;
 }
