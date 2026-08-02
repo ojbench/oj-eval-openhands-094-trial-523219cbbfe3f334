@@ -8,46 +8,47 @@ int main() {
     int m, n;
     if (!(cin >> m >> n)) return 0;
     vector<vector<int>> a(m, vector<int>(n));
-    for (int i = 0; i < m; ++i) {
-        for (int j = 0; j < n; ++j) cin >> a[i][j];
-    }
+    for (int i = 0; i < m; ++i)
+        for (int j = 0; j < n; ++j)
+            cin >> a[i][j];
 
-    int H = 3 * m, W = 3 * n;
-    vector<vector<int>> b(H, vector<int>(W, 0));
+    vector<vector<int>> b(3 * m, vector<int>(3 * n, 0));
 
     for (int i = 0; i < m; ++i) {
         for (int j = 0; j < n; ++j) {
-            int x = 3 * i, y = 3 * j;
-            b[x + 1][y + 1] = a[i][j];
             int sumA = 0, sumB = 0, cntA = 0, cntB = 0;
-            for (int tx = 0; tx < m; ++tx) {
-                for (int ty = 0; ty < n; ++ty) {
-                    int dist = abs(tx - i) + abs(ty - j);
-                    if (dist == 1) {
-                        sumA += a[tx][ty];
+            for (int x = 0; x < m; ++x) {
+                for (int y = 0; y < n; ++y) {
+                    int d = abs(x - i) + abs(y - j);
+                    if (d == 1) {
+                        sumA += a[x][y];
                         ++cntA;
-                    } else if (dist == 2) {
-                        sumB += a[tx][ty];
+                    } else if (d == 2) {
+                        sumB += a[x][y];
                         ++cntB;
                     }
                 }
             }
             for (int dx = 0; dx < 3; ++dx) {
                 for (int dy = 0; dy < 3; ++dy) {
-                    if (dx == 1 && dy == 1) continue;
-                    int sx = x + dx, sy = y + dy;
-                    double val = 0;
-                    if (cntA == 0) val = (double)sumB / cntB;
-                    else if (cntB == 0) val = (double)sumA / cntA;
-                    else val = ((double)sumA / cntA) * 0.8 + ((double)sumB / cntB) * 0.2;
-                    b[sx][sy] = (int)floor(val + 1e-9);
+                    int r = 3 * i + dx;
+                    int c = 3 * j + dy;
+                    if (dx == 1 && dy == 1) {
+                        b[r][c] = a[i][j];
+                    } else if (cntA == 0) {
+                        b[r][c] = sumB / cntB;
+                    } else if (cntB == 0) {
+                        b[r][c] = sumA / cntA;
+                    } else {
+                        b[r][c] = (int)floor((sumA / (double)cntA) * 0.8 + (sumB / (double)cntB) * 0.2);
+                    }
                 }
             }
         }
     }
 
-    for (int i = 0; i < H; ++i) {
-        for (int j = 0; j < W; ++j) {
+    for (int i = 0; i < 3 * m; ++i) {
+        for (int j = 0; j < 3 * n; ++j) {
             if (j) cout << ' ';
             cout << b[i][j];
         }
